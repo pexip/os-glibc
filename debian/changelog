@@ -1,3 +1,33 @@
+glibc (2.41-12+deb13u6) trixie-security; urgency=medium
+
+  * debian/patches/git-updates.diff: update from upstream stable branch:
+    - Fix off-by-one in AT_HWCAP4 loop in _dl_procinfo on POWER.
+    - Add C++ and multiple inclusion guards to sys/pidfd.h.
+    - Fix incorrect results in arm64 SVE acosh and tanf for mixed-lane inputs.
+    - Fix incorrect results in arm64 SVE pow and powf for mixed positive and
+      negative base inputs.
+    - Restrict path traversal when processing the LANGUAGE environment
+      variable (CVE-2026-84243).  Closes: #1152640.
+    - Fix double free after allocation failure in regcomp and regexec
+      (CVE-2026-100290).  Closes: #1153885.
+    - Fix a double null terminator in wide scanf %s and %[ conversions, which
+      could cause a buffer overflow (CVE-2026-115819).  Closes: #1153886.
+    - Fix fnmatch build with gcc-16.
+    - Fix out-of-bound read for SO handler without a designation in
+      ISO-2022-CN-EXT module (CVE-2026-121758).  Closes: #1154285.
+    - Fix stack buffer overflow in loader error messages on PowerPC.
+    - Fix double free after allocation failure in glob (CVE-2026-126765).
+      Closes: #1154512.
+    - Fix a buffer overread in IBM1390/IBM1399 module (CVE-2026-124024).
+      Closes: #1154286.
+    - Fix out-of-bound read on UHC/CP949 decode error when ignoring invalid
+      characters (CVE-2026-121757).  Closes: #1154284.
+  * debian/patches/any/local-CVE-2026-136270-{test,fix}.patch: Fix a privilege
+    escalation in AT_SECURE programs using OUTPUT_CHARSET environment
+    variable (CVE-2026-136270).
+
+ -- Aurelien Jarno <aurel32@debian.org>  Sun, 06 Dec 2026 12:27:33 +0100
+
 glibc (2.41-12+pexip25u9+deb13u5) pexip-trixie; urgency=medium
 
   * New upstream release with security fixes
